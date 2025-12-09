@@ -1,26 +1,49 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+    --background: #FFFFFF;
+    --foreground: #121212;
+
+    /* New Brand Colors derived from provided images */
+    --vital-teal: #2E7D78;
+    /* The deep green/teal background */
+    --vital-salmon: #E09A92;
+    /* The pink/salmon background */
+    --vital-mint: #BAE6DD;
+    /* The light waves/mint accent */
+    --vital-dark: #1A1A1A;
+    /* Primary text */
+    --vital-gray: #F5F5F7;
+    /* Extremely light gray for slight separation if needed */
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --font-sans: var(--font-geist-sans);
+    --font-mono: var(--font-geist-mono);
+
+    --color-vital-teal: var(--vital-teal);
+    --color-vital-salmon: var(--vital-salmon);
+    --color-vital-mint: var(--vital-mint);
+    --color-vital-dark: var(--vital-dark);
+    --color-vital-gray: var(--vital-gray);
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+    :root {
+        /* Even in dark mode, user asked for white background style, but for system dark mode compliance 
+       we might invert slightly or stick to user preference. Per user request: "fondo blanco".
+       I will force the 'light' aesthetic as the primary brand look even in 'dark' mode for now 
+       to respect the specific design direction, or soft dark. 
+       Let's stick to the white brand identity they requested. */
+        --background: #FFFFFF;
+        --foreground: #121212;
+    }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans), sans-serif;
 }
